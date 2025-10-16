@@ -7,13 +7,13 @@
 
 import React from 'react';
 import { StatusBar } from 'react-native';
-import { HomePage } from './src/screens/HomePage';
+import { AppNavigator } from './src/navigation/AppNavigator';
 
 function App() {
   return (
     <>
-      <StatusBar barStyle="light-content" backgroundColor="#1a237e" />
-      <HomePage />
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
+      <AppNavigator />
     </>
   );
 }

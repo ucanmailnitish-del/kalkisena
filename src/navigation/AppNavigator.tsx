@@ -3,8 +3,9 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { HomePage } from '../screens/HomePage';
 import { DriverPreRegistration } from '../screens/DriverPreRegistration';
+import { RootStackParamList } from '../types/navigation.types';
 
-const Stack = createStackNavigator();
+const Stack = createStackNavigator<RootStackParamList>();
 
 export const AppNavigator: React.FC = () => {
   return (

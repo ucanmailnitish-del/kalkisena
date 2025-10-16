@@ -9,10 +9,14 @@ import {
   Image,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../types/navigation.types';
 import { styles } from './HomePage.styles';
 
+type HomePageNavigationProp = StackNavigationProp<RootStackParamList, 'HomePage'>;
+
 export const HomePage: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<HomePageNavigationProp>();
   const paidAds = [
     {
       id: '1',

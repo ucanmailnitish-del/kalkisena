@@ -3,13 +3,11 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000', // Black background
+    backgroundColor: '#000000',
   },
   scrollView: {
     flex: 1,
   },
-  
-  // Header Styles
   header: {
     backgroundColor: '#000000',
     paddingTop: 8,
@@ -52,7 +50,7 @@ export const styles = StyleSheet.create({
   },
   profileText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 'bold',
     color: '#FFFFFF',
   },
   notificationButton: {
@@ -61,11 +59,9 @@ export const styles = StyleSheet.create({
   notificationIcon: {
     fontSize: 24,
   },
-  
-  // Logo Section
   logoSection: {
     alignItems: 'center',
-    paddingVertical: 24,
+    paddingVertical: 32,
   },
   logoContainer: {
     alignItems: 'center',
@@ -73,59 +69,53 @@ export const styles = StyleSheet.create({
   carIcon: {
     width: 80,
     height: 80,
+    backgroundColor: '#FFFFFF',
     borderRadius: 40,
-    backgroundColor: '#4CAF50',
-    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    justifyContent: 'center',
+    marginBottom: 16,
   },
   carText: {
     fontSize: 40,
   },
   appTitle: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 4,
   },
   appSubtitle: {
-    fontSize: 16,
-    color: '#FFFFFF',
-    fontWeight: '500',
+    fontSize: 18,
+    color: '#FFD700',
+    fontWeight: 'bold',
   },
-  
-  // Facebook Section
   facebookSection: {
     paddingHorizontal: 16,
     marginBottom: 24,
   },
   facebookButton: {
+    backgroundColor: '#1877F2',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: '#FFFFFF',
-    borderRadius: 8,
     paddingVertical: 12,
     paddingHorizontal: 16,
+    borderRadius: 8,
   },
   facebookIcon: {
     fontSize: 20,
-    fontWeight: 'bold',
     color: '#FFFFFF',
     marginRight: 8,
+    fontWeight: 'bold',
   },
   facebookText: {
-    fontSize: 16,
     color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: '500',
   },
-  
-  // Section Styles
   section: {
     paddingHorizontal: 16,
-    marginTop: 24,
+    marginBottom: 24,
   },
   sectionTitle: {
     fontSize: 18,
@@ -133,64 +123,40 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
     marginBottom: 16,
   },
-  
-  // Ad Card Styles
   adCard: {
+    backgroundColor: '#FFD700',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFD700', // Gold background
-    borderRadius: 12,
     padding: 16,
+    borderRadius: 8,
     marginBottom: 12,
-    shadowColor: '#FFD700',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
   },
   adIcon: {
     fontSize: 24,
-    color: '#000000',
     marginRight: 12,
-    width: 30,
   },
   adText: {
     flex: 1,
     fontSize: 14,
     color: '#000000',
-    fontWeight: '600',
+    fontWeight: '500',
   },
   adArrow: {
-    fontSize: 20,
+    fontSize: 18,
     color: '#000000',
     fontWeight: 'bold',
   },
-  
-  // Service Card Styles
   serviceCard: {
+    backgroundColor: '#007AFF',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#007AFF', // Blue background
-    borderRadius: 12,
     padding: 16,
+    borderRadius: 8,
     marginBottom: 12,
-    shadowColor: '#007AFF',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
   },
   serviceIcon: {
     fontSize: 24,
-    color: '#FFFFFF',
     marginRight: 12,
-    width: 30,
   },
   serviceText: {
     flex: 1,
@@ -199,12 +165,10 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   serviceArrow: {
-    fontSize: 20,
+    fontSize: 18,
     color: '#FFFFFF',
     fontWeight: 'bold',
   },
-  
-  // Bottom spacing
   bottomSpacing: {
     height: 40,
   },

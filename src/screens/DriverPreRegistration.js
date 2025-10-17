@@ -4,13 +4,13 @@ import {
   View,
   Text,
   StatusBar,
-  SafeAreaView,
   TouchableOpacity,
   TextInput,
   Image,
+  StyleSheet,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export const DriverPreRegistration: React.FC = () => {
+export const DriverPreRegistration = () => {
   const navigation = useNavigation();
   const [formData, setFormData] = useState({
     fullName: 'John Doe',
@@ -266,14 +266,14 @@ export const DriverPreRegistration: React.FC = () => {
     yearOfManufacture: '',
   });
 
-  const handleInputChange = (field: string, value: string) => {
+  const handleInputChange = (field, value) => {
     setFormData(prev => ({
       ...prev,
       [field]: value,
     }));
   };
 
-  const handleGenderSelect = (gender: string) => {
+  const handleGenderSelect = (gender) => {
     setFormData(prev => ({
       ...prev,
       gender,

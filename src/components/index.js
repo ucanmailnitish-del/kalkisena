@@ -1,0 +1,1 @@
+export { CarLogo } from './CarLogo';

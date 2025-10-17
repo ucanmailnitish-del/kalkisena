@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: '#FFFFFF',
+    fontFamily: 'Poppins-Bold',
   },
   statusIcons: {
     flexDirection: 'row',
@@ -52,12 +53,24 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: '#FFFFFF',
+    fontFamily: 'Poppins-Bold',
+  },
+  profileRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   notificationButton: {
     padding: 8,
+    marginRight: 8,
   },
   notificationIcon: {
     fontSize: 24,
+  },
+  logoutButton: {
+    padding: 8,
+  },
+  logoutIcon: {
+    fontSize: 20,
   },
   logoSection: {
     alignItems: 'center',
@@ -83,11 +96,13 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 4,
+    fontFamily: 'Poppins-Bold',
   },
   appSubtitle: {
     fontSize: 18,
     color: '#FFD700',
     fontWeight: 'bold',
+    fontFamily: 'Poppins-Bold',
   },
   facebookSection: {
     paddingHorizontal: 16,
@@ -112,6 +127,7 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '500',
+    fontFamily: 'Poppins-Medium',
   },
   section: {
     paddingHorizontal: 16,
@@ -122,6 +138,7 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 16,
+    fontFamily: 'Poppins-Bold',
   },
   adCard: {
     backgroundColor: '#FFD700',
@@ -140,6 +157,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: '#000000',
     fontWeight: '500',
+    fontFamily: 'Poppins-Medium',
   },
   adArrow: {
     fontSize: 18,
@@ -163,6 +181,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: '#FFFFFF',
     fontWeight: '500',
+    fontFamily: 'Poppins-Medium',
   },
   serviceArrow: {
     fontSize: 18,

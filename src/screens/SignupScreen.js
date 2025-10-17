@@ -8,14 +8,17 @@ import {
   ScrollView,
   StyleSheet,
   Alert,
+  ActivityIndicator,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useAuth } from '../context/AuthContext';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1e3a8a',
+    backgroundColor: '#000000',
   },
   header: {
     flexDirection: 'row',
@@ -141,6 +144,9 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     marginBottom: 16,
   },
+  signupButtonDisabled: {
+    backgroundColor: '#9CA3AF',
+  },
   signupButtonText: {
     color: '#FFFFFF',
     textAlign: 'center',
@@ -188,6 +194,7 @@ const styles = StyleSheet.create({
 
 export const SignupScreen = () => {
   const navigation = useNavigation();
+  const { signup } = useAuth();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -196,6 +203,7 @@ export const SignupScreen = () => {
     confirmPassword: '',
     agreeToTerms: false,
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
@@ -204,7 +212,7 @@ export const SignupScreen = () => {
     }));
   };
 
-  const handleSignup = () => {
+  const handleSignup = async () => {
     if (!formData.fullName || !formData.email || !formData.phone || !formData.password) {
       Alert.alert('Error', 'Please fill in all required fields');
       return;
@@ -220,9 +228,26 @@ export const SignupScreen = () => {
       return;
     }
     
-    // TODO: Implement actual signup logic
-    console.log('Signup attempt:', formData);
-    Alert.alert('Success', 'Account created successfully!');
+    setIsLoading(true);
+    try {
+      const result = await signup({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        password: formData.password,
+      });
+      
+      if (result.success) {
+        Alert.alert('Success', result.message);
+        // Navigation will be handled automatically by AuthContext
+      } else {
+        Alert.alert('Error', result.message);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Signup failed. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleLogin = () => {
@@ -231,7 +256,7 @@ export const SignupScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
       
       {/* Header */}
       <View style={styles.header}>
@@ -252,7 +277,9 @@ export const SignupScreen = () => {
       </View>
 
       {/* Signup Form */}
-      <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+        <ScrollView 
+          style={styles.scrollContainer} 
+          showsVerticalScrollIndicator={false}>
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Create Account</Text>
           
@@ -342,8 +369,15 @@ export const SignupScreen = () => {
           </TouchableOpacity>
 
           {/* Signup Button */}
-          <TouchableOpacity onPress={handleSignup} style={styles.signupButton}>
-            <Text style={styles.signupButtonText}>Create Account</Text>
+          <TouchableOpacity 
+            onPress={handleSignup} 
+            style={[styles.signupButton, isLoading && styles.signupButtonDisabled]}
+            disabled={isLoading}>
+            {isLoading ? (
+              <ActivityIndicator color="#FFFFFF" size="small" />
+            ) : (
+              <Text style={styles.signupButtonText}>Create Account</Text>
+            )}
           </TouchableOpacity>
 
           {/* Divider */}

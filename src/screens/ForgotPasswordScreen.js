@@ -7,14 +7,17 @@ import {
   StatusBar,
   StyleSheet,
   Alert,
+  ActivityIndicator,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useAuth } from '../context/AuthContext';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1e3a8a',
+    backgroundColor: '#000000',
   },
   header: {
     flexDirection: 'row',
@@ -147,6 +150,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     width: '100%',
   },
+  resetButtonDisabled: {
+    backgroundColor: '#9CA3AF',
+  },
   resetButtonText: {
     color: '#FFFFFF',
     textAlign: 'center',
@@ -187,19 +193,31 @@ const styles = StyleSheet.create({
 
 export const ForgotPasswordScreen = () => {
   const navigation = useNavigation();
+  const { forgotPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [isEmailSent, setIsEmailSent] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleResetPassword = () => {
+  const handleResetPassword = async () => {
     if (!email) {
       Alert.alert('Error', 'Please enter your email address');
       return;
     }
 
-    // TODO: Implement actual password reset logic
-    console.log('Password reset for:', email);
-    setIsEmailSent(true);
-    Alert.alert('Success', 'Password reset instructions sent to your email!');
+    setIsLoading(true);
+    try {
+      const result = await forgotPassword(email);
+      if (result.success) {
+        // Navigate to verification screen instead of showing success message
+        navigation.navigate('VerificationScreen');
+      } else {
+        Alert.alert('Error', result.message);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Failed to send reset instructions. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleBackToLogin = () => {
@@ -213,7 +231,7 @@ export const ForgotPasswordScreen = () => {
   if (isEmailSent) {
     return (
       <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
+        <StatusBar barStyle="light-content" backgroundColor="#000000" />
         
         {/* Header */}
         <View style={styles.header}>
@@ -224,8 +242,8 @@ export const ForgotPasswordScreen = () => {
           <View style={{ width: 24 }} />
         </View>
 
-        {/* Success Content */}
-        <View style={styles.formContainer}>
+          {/* Success Content */}
+          <View style={styles.formContainer}>
           <View style={styles.formCard}>
             {/* Success Icon */}
             <View style={styles.successIcon}>
@@ -263,7 +281,7 @@ export const ForgotPasswordScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
       
       {/* Header */}
       <View style={styles.header}>
@@ -283,8 +301,8 @@ export const ForgotPasswordScreen = () => {
         <Text style={styles.appSubtitle}>KALKI SENA DRIVE</Text>
       </View>
 
-      {/* Reset Form */}
-      <View style={styles.formContainer}>
+        {/* Reset Form */}
+        <View style={styles.formContainer}>
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Forgot Password?</Text>
           
@@ -306,10 +324,17 @@ export const ForgotPasswordScreen = () => {
             />
           </View>
 
-          {/* Reset Button */}
-          <TouchableOpacity onPress={handleResetPassword} style={styles.resetButton}>
-            <Text style={styles.resetButtonText}>Send Reset Instructions</Text>
-          </TouchableOpacity>
+            {/* Reset Button */}
+            <TouchableOpacity 
+              onPress={handleResetPassword} 
+              style={[styles.resetButton, isLoading && styles.resetButtonDisabled]}
+              disabled={isLoading}>
+              {isLoading ? (
+                <ActivityIndicator color="#FFFFFF" size="small" />
+              ) : (
+                <Text style={styles.resetButtonText}>Send Reset Instructions</Text>
+              )}
+            </TouchableOpacity>
 
           {/* Back to Login */}
           <View style={styles.loginContainer}>

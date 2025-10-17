@@ -1,45 +1,56 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { HomePage } from '../screens/HomePage';
-import { DriverPreRegistration } from '../screens/DriverPreRegistration';
-import { LoginScreen } from '../screens/LoginScreen';
-import { SignupScreen } from '../screens/SignupScreen';
-import { ForgotPasswordScreen } from '../screens/ForgotPasswordScreen';
+import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { useAuth } from '../context/AuthContext';
+import { AuthStack } from './AuthStack';
+import { MainStack } from './MainStack';
 
-const Stack = createStackNavigator();
+const LoadingScreen = () => (
+  <View style={styles.loadingContainer}>
+    <ActivityIndicator size="large" color="#2563EB" />
+    <Text style={styles.loadingText}>Loading...</Text>
+  </View>
+);
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#000000',
+  },
+  loadingText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    marginTop: 16,
+    fontFamily: 'Poppins-Medium',
+  },
+});
 
 export const AppNavigator = () => {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
+
+  const theme = {
+    dark: true,
+    colors: {
+      primary: '#2563EB',
+      background: '#000000',
+      card: '#000000',
+      text: '#FFFFFF',
+      border: '#374151',
+      notification: '#2563EB',
+    },
+  };
+
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <Stack.Navigator
-          initialRouteName="HomePage"
-          screenOptions={{
-            headerShown: false,
-            gestureEnabled: true,
-            cardStyleInterpolator: ({ current, layouts }) => {
-              return {
-                cardStyle: {
-                  transform: [
-                    {
-                      translateX: current.progress.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [layouts.screen.width, 0],
-                      }),
-                    },
-                  ],
-                },
-              };
-            },
-          }}>
-          <Stack.Screen name="HomePage" component={HomePage} />
-          <Stack.Screen name="DriverPreRegistration" component={DriverPreRegistration} />
-          <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="Signup" component={SignupScreen} />
-          <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-        </Stack.Navigator>
+      <NavigationContainer theme={theme}>
+        {isAuthenticated ? <MainStack /> : <AuthStack />}
       </NavigationContainer>
     </SafeAreaProvider>
   );

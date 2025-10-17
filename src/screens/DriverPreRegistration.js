@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -15,7 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1a237e',
+    backgroundColor: '#000000',
   },
   header: {
     backgroundColor: '#1a237e',
@@ -282,18 +283,11 @@ export const DriverPreRegistration = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1a237e" />
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
       
       {/* Header */}
       <View style={styles.header}>
-        <View style={styles.statusBar}>
-          <Text style={styles.time}>9:41</Text>
-          <View style={styles.statusIcons}>
-            <Text style={styles.statusIcon}>📶</Text>
-            <Text style={styles.statusIcon}>📶</Text>
-            <Text style={styles.statusIcon}>🔋</Text>
-          </View>
-        </View>
+       
         
         <View style={styles.titleSection}>
           <TouchableOpacity 
@@ -468,9 +462,9 @@ export const DriverPreRegistration = () => {
           </TouchableOpacity>
         </View>
 
-        {/* Bottom spacing */}
-        <View style={styles.bottomSpacing} />
-      </ScrollView>
+              {/* Bottom spacing */}
+              <View style={styles.bottomSpacing} />
+          </ScrollView>
     </SafeAreaView>
   );
 };

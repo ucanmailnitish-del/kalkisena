@@ -7,14 +7,17 @@ import {
   StatusBar,
   StyleSheet,
   Alert,
+  ActivityIndicator,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useAuth } from '../context/AuthContext';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1e3a8a',
+    backgroundColor: '#000000',
   },
   header: {
     flexDirection: 'row',
@@ -55,10 +58,12 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 24,
     fontWeight: 'bold',
+    fontFamily: 'Poppins-Bold',
   },
   appSubtitle: {
     color: '#93C5FD',
     fontSize: 16,
+    fontFamily: 'Poppins-Regular',
   },
   formContainer: {
     flex: 1,
@@ -83,6 +88,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 24,
     textAlign: 'center',
+    fontFamily: 'Poppins-Bold',
   },
   inputContainer: {
     marginBottom: 16,
@@ -92,6 +98,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     marginBottom: 8,
+    fontFamily: 'Poppins-Medium',
   },
   textInput: {
     backgroundColor: '#F9FAFB',
@@ -102,6 +109,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     color: '#1F2937',
+    fontFamily: 'Poppins-Regular',
   },
   forgotPassword: {
     marginBottom: 24,
@@ -111,6 +119,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     fontWeight: '500',
+    fontFamily: 'Poppins-Medium',
   },
   loginButton: {
     backgroundColor: '#2563EB',
@@ -118,11 +127,15 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     marginBottom: 16,
   },
+  loginButtonDisabled: {
+    backgroundColor: '#9CA3AF',
+  },
   loginButtonText: {
     color: '#FFFFFF',
     textAlign: 'center',
     fontSize: 18,
     fontWeight: '600',
+    fontFamily: 'Poppins-SemiBold',
   },
   divider: {
     flexDirection: 'row',
@@ -137,6 +150,7 @@ const styles = StyleSheet.create({
   dividerText: {
     color: '#6B7280',
     fontSize: 14,
+    fontFamily: 'Poppins-Regular',
     marginHorizontal: 16,
   },
   socialButton: {
@@ -165,10 +179,12 @@ const styles = StyleSheet.create({
 
 export const LoginScreen = () => {
   const navigation = useNavigation();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
@@ -177,15 +193,26 @@ export const LoginScreen = () => {
     }));
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!formData.email || !formData.password) {
       Alert.alert('Error', 'Please fill in all fields');
       return;
     }
     
-    // TODO: Implement actual login logic
-    console.log('Login attempt:', formData);
-    Alert.alert('Success', 'Login successful!');
+    setIsLoading(true);
+    try {
+      const result = await login(formData.email, formData.password);
+      if (result.success) {
+        // Navigation will be handled automatically by AuthContext
+        Alert.alert('Success', result.message);
+      } else {
+        Alert.alert('Error', result.message);
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Login failed. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleForgotPassword = () => {
@@ -198,7 +225,7 @@ export const LoginScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
       
       {/* Header */}
       <View style={styles.header}>
@@ -218,8 +245,8 @@ export const LoginScreen = () => {
         <Text style={styles.appSubtitle}>DRIVE</Text>
       </View>
 
-      {/* Login Form */}
-      <View style={styles.formContainer}>
+        {/* Login Form */}
+        <View style={styles.formContainer}>
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>Welcome Back</Text>
           
@@ -256,8 +283,15 @@ export const LoginScreen = () => {
           </TouchableOpacity>
 
           {/* Login Button */}
-          <TouchableOpacity onPress={handleLogin} style={styles.loginButton}>
-            <Text style={styles.loginButtonText}>Login</Text>
+          <TouchableOpacity 
+            onPress={handleLogin} 
+            style={[styles.loginButton, isLoading && styles.loginButtonDisabled]}
+            disabled={isLoading}>
+            {isLoading ? (
+              <ActivityIndicator color="#FFFFFF" size="small" />
+            ) : (
+              <Text style={styles.loginButtonText}>Login</Text>
+            )}
           </TouchableOpacity>
 
           {/* Divider */}

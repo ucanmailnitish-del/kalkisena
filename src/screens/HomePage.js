@@ -1,45 +1,38 @@
 import React from 'react';
-import { ScrollView, View, Text, StatusBar, TouchableOpacity, Image, Alert } from 'react-native';
+import {
+  ScrollView,
+  View,
+  Text,
+  StatusBar,
+  TouchableOpacity,
+  Image,
+  Alert,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
 import { styles } from './HomePage.styles';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
-FontAwesome.loadFont();
 
 export const HomePage = () => {
   const navigation = useNavigation();
   const { logout, user } = useAuth();
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     Alert.alert(
       'Logout',
       'Are you sure you want to logout?',
       [
         { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Logout',
-          style: 'destructive',
-          onPress: () => {
-            setTimeout(async () => {
-              try {
-                await logout();
-              } catch (error) {
-                console.error('Logout error:', error);
-              }
-            }, 100);
-          },
-        },
+        { text: 'Logout', style: 'destructive', onPress: logout },
       ]
     );
   };
   const paidAds = [
     {
       id: '1',
-      icon: '🔱',
-      title:
-        'Join Kal Bhairav Mahaabbiyaan to raise voice for free health education and legal services without insurance',
+      icon: 'Ψ',
+      title: 'Pay 251+1000 to get free clinic treatment for 2 year minimum and for life maximum.',
       onPress: () => navigation.navigate('KRTCScreen'),
     },
     {
@@ -94,77 +87,10 @@ export const HomePage = () => {
       onPress: () => console.log('Buy & Sell pressed'),
     },
     {
-      id: '6',
-      icon: '💼',
-      title: 'Find a Job.',
-      onPress: () => console.log('Job search pressed'),
-    },
-    {
-      id: '7',
-      icon: '🏠',
-      title: 'Find Apartment or House for Sale or Rent.',
-      onPress: () => console.log('Property pressed'),
-    },
-    {
-      id: '8',
-      icon: '🛒',
-      title: 'Do Online Shopping.',
-      onPress: () => console.log('Online shopping pressed'),
-    },
-    {
-      id: '9',
-      icon: '💸',
-      title: 'Send Money to Any Country / Bring Money from Any Country.',
-      onPress: () => console.log('Remittance pressed'),
-    },
-    {
-      id: '10',
-      icon: '💲',
-      title: '$Sewa & Sapati',
-      onPress: () => console.log('Sewa & Sapati pressed'),
-    },
-    {
-      id: '11',
-      icon: '🚁',
-      title: 'Rent Car, Bus, Helicopter, Driver, Pilot',
-      onPress: () => console.log('Rentals pressed'),
-    },
-    {
-      id: '12',
-      icon: '🛡️',
-      title: 'Buy Health, Car and Bike insurance',
-      onPress: () => console.log('Insurance pressed'),
-    },
-  ];
-
-  const socialPlatforms = [
-    {
-      id: 'youtube',
-      icon: 'youtube-play',
-      bgColor: '#FF0000',
-      iconColor: '#FFFFFF',
-      onPress: () => console.log('YouTube pressed'),
-    },
-    {
-      id: 'instagram',
-      icon: 'instagram',
-      bgColor: '#C13584',
-      iconColor: '#FFFFFF',
-      onPress: () => console.log('Instagram pressed'),
-    },
-    {
-      id: 'facebook',
-      icon: 'facebook',
-      bgColor: '#1877F2',
-      iconColor: '#FFFFFF',
-      onPress: () => console.log('Facebook pressed'),
-    },
-    {
-      id: 'whatsapp',
-      icon: 'whatsapp',
-      bgColor: '#25D366',
-      iconColor: '#FFFFFF',
-      onPress: () => console.log('WhatsApp pressed'),
+      id: '5',
+      icon: '🔐',
+      title: 'Login / Sign Up',
+      onPress: () => navigation.navigate('Login'),
     },
   ];
 
@@ -174,122 +100,83 @@ export const HomePage = () => {
       <ScrollView 
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
-        bounces={true}
-        stickyHeaderIndices={[0]}
-        contentContainerStyle={styles.scrollContent}>
+        bounces={true}>
         
         {/* Header Section */}
         <View style={styles.header}>
-          <View style={styles.profileSection}>
-            <View style={styles.profileLeft}>
-              <Image
-                source={{ uri: 'https://randomuser.me/api/portraits/men/32.jpg' }}
-                style={styles.profileImage}
-              />
-              <View>
-                <Text style={styles.profileGreeting}>Namaste 👋</Text>
-                <Text style={styles.profileText}>{user ? user.name : 'Admin'}</Text>
+          
+              {/* Profile Section */}
+              <View style={styles.profileSection}>
+                <View style={styles.profileLeft}>
+                  <Image
+                    source={{ uri: 'https://via.placeholder.com/50x50/4CAF50/FFFFFF?text=👤' }}
+                    style={styles.profileImage}
+                  />
+                  <Text style={styles.profileText}>
+                    {user ? user.name : 'Admin'} {'>'}
+                  </Text>
+                </View>
+
+                <View style={styles.profileRight}>
+                  <TouchableOpacity style={styles.notificationButton}>
+                    <Text style={styles.notificationIcon}>🔔</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+                    <Text style={styles.logoutIcon}>🚪</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
+        </View>
+        
+        {/* App Logo Section */}
+        <View style={styles.logoSection}>
+          <View style={styles.logoContainer}>
+            <View style={styles.carIcon}>
+              <Text style={styles.carText}>🚗</Text>
             </View>
-            <View style={styles.profileRight}>
-              <TouchableOpacity style={styles.iconButton}>
-                <Image
-                  source={{ uri: 'https://img.icons8.com/ios-filled/50/ffffff/appointment-reminders.png' }}
-                  style={styles.iconImage}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.iconButton} onPress={handleLogout}>
-                <Image
-                  source={{ uri: 'https://img.icons8.com/ios-filled/50/ffffff/logout-rounded-left.png' }}
-                  style={styles.iconImage}
-                />
-              </TouchableOpacity>
-            </View>
+            <Text style={styles.appTitle}>KALKI SENA</Text>
+            <Text style={styles.appSubtitle}>DRIVE</Text>
           </View>
         </View>
-
-        {/* Hero Banner */}
-        <View style={styles.heroBanner}>
-          <View style={styles.heroTextBlock}>
-            <Text style={styles.heroLabel}>Kalki Sena Drive</Text>
-            <Text style={styles.heroTitle}>Drive Together. Rise Together.</Text>
-            <Text style={styles.heroSubtitle}>
-              Discover services, opportunities, and support crafted for our drivers and community.
-            </Text>
-          </View>
-          <Image
-            source={require('../../assets/images/Kalki_sena_logo_simple.png')}
-            style={styles.heroEmblem}
-            resizeMode="contain"
-          />
-        </View>
-
+        
         {/* Facebook Button */}
         <View style={styles.facebookSection}>
           <TouchableOpacity style={styles.facebookButton}>
-            <FontAwesome name="facebook-square" style={styles.facebookIconSymbol} />
+            <Text style={styles.facebookIcon}>f</Text>
             <Text style={styles.facebookText}>Like our Facebook page</Text>
           </TouchableOpacity>
         </View>
         
         {/* Paid Advertising Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Paid advertising for third party</Text>
+          <Text style={styles.sectionTitle}>Paid advertising for third party:</Text>
           {paidAds.map((ad) => (
             <TouchableOpacity key={ad.id} style={styles.adCard} onPress={ad.onPress}>
-              <View style={styles.cardLeft}>
-                <View style={styles.cardIconWrapperGold}>
-                  <Text style={styles.adIcon}>{ad.icon}</Text>
-                </View>
-              </View>
-              <View style={styles.cardContent}>
-                <Text style={styles.cardTitle}>{ad.title}</Text>
-              </View>
-              <View style={styles.cardArrow}>
-                <FontAwesome name="angle-right" style={styles.adArrow} />
-              </View>
+              <Text style={styles.adIcon}>{ad.icon}</Text>
+              <Text style={styles.adText}>{ad.title}</Text>
+              <Text style={styles.adArrow}>→</Text>
             </TouchableOpacity>
           ))}
         </View>
         
         {/* Our Services Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Our services</Text>
+          <Text style={styles.sectionTitle}>Our services :</Text>
           {services.map((service) => (
-            <TouchableOpacity key={service.id} style={styles.serviceCard} onPress={service.onPress}>
-              <View style={styles.cardLeft}>
-                <View style={styles.cardIconWrapperBlue}>
-                  <Text style={styles.serviceIcon}>{service.icon}</Text>
-                </View>
-              </View>
-              <View style={styles.cardContent}>
-                <Text style={styles.cardTitleAlt}>{service.title}</Text>
-              </View>
-              <View style={styles.cardArrow}>
-                <FontAwesome name="angle-right" style={styles.serviceArrow} />
-              </View>
+            <TouchableOpacity 
+              key={service.id} 
+              style={styles.serviceCard}
+              onPress={service.onPress}>
+              <Text style={styles.serviceIcon}>{service.icon}</Text>
+              <Text style={styles.serviceText}>{service.title}</Text>
+              <Text style={styles.serviceArrow}>→</Text>
             </TouchableOpacity>
           ))}
         </View>
-
-        <View style={styles.socialSection}>
-          <Text style={styles.socialHeading}>Stay connected</Text>
-          <View style={styles.socialRow}>
-            {socialPlatforms.map((platform) => (
-              <TouchableOpacity
-                key={platform.id}
-                style={[styles.socialButton, { backgroundColor: platform.bgColor }]}
-                onPress={platform.onPress}
-                activeOpacity={0.85}
-              >
-                <FontAwesome name={platform.icon} style={[styles.socialIcon, { color: platform.iconColor }]} />
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        <View style={styles.bottomSpacingLarge} />
-      </ScrollView>
+        
+            {/* Bottom spacing */}
+            <View style={styles.bottomSpacing} />
+          </ScrollView>
     </SafeAreaView>
   );
 };

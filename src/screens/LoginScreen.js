@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StatusBar, StyleSheet, Alert, ActivityIndicator, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StatusBar,
+  StyleSheet,
+  Alert,
+  ActivityIndicator,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
@@ -9,183 +19,160 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#000000',
   },
-  scrollContainer: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 10,
-    paddingVertical: 32,
-    paddingBottom: 48,
-  },
-  heroSection: {
+  header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 28,
+    justifyContent: 'space-between',
+    paddingHorizontal: 24,
+    paddingVertical: 16,
   },
-  heroBadge: {
-    paddingHorizontal: 18,
-    paddingVertical: 6,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(96, 165, 250, 0.6)',
-    backgroundColor: 'rgba(37, 99, 235, 0.15)',
-    marginBottom: 14,
+  backButton: {
+    padding: 8,
   },
-  heroBadgeText: {
-    color: '#93C5FD',
-    fontSize: 12,
-    letterSpacing: 1.2,
+  backText: {
+    color: '#FFFFFF',
+    fontSize: 20,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
     fontWeight: '600',
-    textTransform: 'uppercase',
   },
-  heroTitle: {
-    color: '#F8FAFC',
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-    marginBottom: 10,
+  logoSection: {
+    alignItems: 'center',
+    paddingVertical: 32,
   },
-  heroSubtitle: {
-    color: '#94A3B8',
-    fontSize: 14,
-    lineHeight: 22,
-    textAlign: 'center',
-    paddingHorizontal: 12,
+  logoContainer: {
+    width: 96,
+    height: 96,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  logoText: {
+    fontSize: 36,
+  },
+  appTitle: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    fontWeight: 'bold',
+    fontFamily: 'Poppins-Bold',
+  },
+  appSubtitle: {
+    color: '#93C5FD',
+    fontSize: 16,
+    fontFamily: 'Poppins-Regular',
+  },
+  formContainer: {
+    flex: 1,
+    paddingHorizontal: 24,
   },
   formCard: {
-    backgroundColor: 'rgba(10, 20, 40, 0.92)',
-    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     padding: 24,
-    borderWidth: 1,
-    borderColor: 'rgba(30, 64, 175, 0.35)',
-    width: '95%',
-    alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   formTitle: {
-    color: '#F8FAFC',
-    fontSize: 22,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-  formSubtitle: {
-    color: '#94A3B8',
-    fontSize: 14,
-    lineHeight: 20,
+    color: '#1F2937',
+    fontSize: 20,
+    fontWeight: 'bold',
     marginBottom: 24,
+    textAlign: 'center',
+    fontFamily: 'Poppins-Bold',
   },
   inputContainer: {
-    marginBottom: 18,
+    marginBottom: 16,
   },
   inputLabel: {
-    color: '#94A3B8',
-    fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
+    color: '#374151',
+    fontSize: 14,
+    fontWeight: '500',
     marginBottom: 8,
+    fontFamily: 'Poppins-Medium',
   },
   textInput: {
-    backgroundColor: '#0B1220',
+    backgroundColor: '#F9FAFB',
     borderWidth: 1,
-    borderColor: '#1E293B',
-    borderRadius: 12,
+    borderColor: '#E5E7EB',
+    borderRadius: 8,
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    paddingRight: 48,
-    fontSize: 15,
-    color: '#F8FAFC',
-  },
-  textInputError: {
-    borderColor: '#F87171',
-  },
-  passwordContainer: {
-    position: 'relative',
-    justifyContent: 'center',
-  },
-  eyeIcon: {
-    position: 'absolute',
-    right: 16,
-    top: 14,
-    padding: 4,
-    zIndex: 1,
-  },
-  eyeIconText: {
-    fontSize: 18,
-    color: '#94A3B8',
-  },
-  errorText: {
-    color: '#F87171',
-    fontSize: 12,
-    marginTop: 6,
+    paddingVertical: 12,
+    fontSize: 16,
+    color: '#1F2937',
+    fontFamily: 'Poppins-Regular',
   },
   forgotPassword: {
     marginBottom: 24,
   },
   forgotText: {
-    color: '#60A5FA',
+    color: '#2563EB',
     fontSize: 14,
     textAlign: 'center',
     fontWeight: '500',
+    fontFamily: 'Poppins-Medium',
   },
   loginButton: {
     backgroundColor: '#2563EB',
-    borderRadius: 12,
-    height: 56,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 20,
+    borderRadius: 8,
+    paddingVertical: 16,
+    marginBottom: 16,
   },
   loginButtonDisabled: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#9CA3AF',
   },
   loginButtonText: {
     color: '#FFFFFF',
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
+    fontFamily: 'Poppins-SemiBold',
   },
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 20,
+    marginVertical: 24,
   },
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+    backgroundColor: '#D1D5DB',
   },
   dividerText: {
-    color: '#64748B',
-    fontSize: 12,
-    marginHorizontal: 12,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    color: '#6B7280',
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular',
+    marginHorizontal: 16,
   },
   socialButton: {
-    borderRadius: 12,
+    backgroundColor: '#F3F4F6',
+    borderRadius: 8,
     paddingVertical: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.25)',
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
-    alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 16,
   },
   socialButtonText: {
-    color: '#E2E8F0',
-    fontSize: 15,
+    color: '#374151',
+    textAlign: 'center',
     fontWeight: '500',
   },
   signupContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
   },
   signupText: {
-    color: '#94A3B8',
-    fontSize: 14,
+    color: '#6B7280',
   },
   signupLink: {
-    color: '#60A5FA',
-    fontSize: 14,
+    color: '#2563EB',
     fontWeight: '600',
   },
 });
@@ -197,76 +184,39 @@ export const LoginScreen = () => {
     email: '',
     password: '',
   });
-  const [errors, setErrors] = useState({
-    email: '',
-    password: '',
-  });
   const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
       ...prev,
       [field]: value,
     }));
-    // Clear error when user starts typing
-    if (errors[field]) {
-      setErrors(prev => ({
-        ...prev,
-        [field]: '',
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {
-      email: '',
-      password: '',
-    };
-    let isValid = true;
-
-    // Email validation
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-      isValid = false;
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
-      isValid = false;
-    }
-
-    // Password validation
-    if (!formData.password.trim()) {
-      newErrors.password = 'Password is required';
-      isValid = false;
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-      isValid = false;
-    }
-
-    setErrors(newErrors);
-    return isValid;
   };
 
   const handleLogin = async () => {
-    // Validate form
-    if (!validateForm()) {
+    if (!formData.email || !formData.password) {
+      Alert.alert('Error', 'Please fill in all fields');
       return;
     }
     
     setIsLoading(true);
     try {
-      const result = await login(formData.email.trim(), formData.password);
+      const result = await login(formData.email, formData.password);
       if (result.success) {
         // Navigation will be handled automatically by AuthContext
-        // Don't show alert on success, let navigation happen
+        Alert.alert('Success', result.message);
       } else {
         Alert.alert('Error', result.message);
       }
     } catch (error) {
-      Alert.alert('Error', error.message || 'Login failed. Please try again.');
+      Alert.alert('Error', 'Login failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleForgotPassword = () => {
+    navigation.navigate('ForgotPassword');
   };
 
   const handleSignup = () => {
@@ -276,69 +226,59 @@ export const LoginScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#000000" />
-      <ScrollView
-        style={styles.scrollContainer}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled">
-        <View style={styles.heroSection}>
-          <View style={styles.heroBadge}>
-            <Text style={styles.heroBadgeText}>Kalki Sena Drive</Text>
-          </View>
-          <Text style={styles.heroTitle}>Welcome back</Text>
-          <Text style={styles.heroSubtitle}>
-            Sign in to manage your rides, deliveries, and access exclusive member benefits.
-          </Text>
-        </View>
+      
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Text style={styles.backText}>←</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Login</Text>
+        <View style={{ width: 24 }} />
+      </View>
 
+      {/* Logo Section */}
+      <View style={styles.logoSection}>
+        <View style={styles.logoContainer}>
+          <Text style={styles.logoText}>🚗</Text>
+        </View>
+        <Text style={styles.appTitle}>KALKI SENA</Text>
+        <Text style={styles.appSubtitle}>DRIVE</Text>
+      </View>
+
+        {/* Login Form */}
+        <View style={styles.formContainer}>
         <View style={styles.formCard}>
-          <Text style={styles.formTitle}>Account Access</Text>
-          <Text style={styles.formSubtitle}>Use your registered email and password to continue.</Text>
+          <Text style={styles.formTitle}>Welcome Back</Text>
           
           {/* Email Input */}
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Email *</Text>
+            <Text style={styles.inputLabel}>Email</Text>
             <TextInput
-              style={[styles.textInput, errors.email && styles.textInputError]}
+              style={styles.textInput}
               placeholder="Enter your email"
               placeholderTextColor="#9CA3AF"
               value={formData.email}
               onChangeText={(value) => handleInputChange('email', value)}
               keyboardType="email-address"
               autoCapitalize="none"
-              autoCorrect={false}
             />
-            {errors.email ? <Text style={styles.errorText}>{errors.email}</Text> : null}
           </View>
 
           {/* Password Input */}
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Password *</Text>
-            <View style={styles.passwordContainer}>
-              <TextInput
-                style={[styles.textInput, errors.password && styles.textInputError]}
-                placeholder="Enter your password"
-                placeholderTextColor="#9CA3AF"
-                value={formData.password}
-                onChangeText={(value) => handleInputChange('password', value)}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-              <TouchableOpacity
-                style={styles.eyeIcon}
-                onPress={() => setShowPassword(!showPassword)}
-                activeOpacity={0.7}>
-                <Text style={styles.eyeIconText}>
-                  {showPassword ? '👁️' : '👁️‍🗨️'}
-                </Text>
-              </TouchableOpacity>
-            </View>
-            {errors.password ? <Text style={styles.errorText}>{errors.password}</Text> : null}
+            <Text style={styles.inputLabel}>Password</Text>
+            <TextInput
+              style={styles.textInput}
+              placeholder="Enter your password"
+              placeholderTextColor="#9CA3AF"
+              value={formData.password}
+              onChangeText={(value) => handleInputChange('password', value)}
+              secureTextEntry
+            />
           </View>
 
           {/* Forgot Password */}
-          <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')} style={styles.forgotPassword}>
+          <TouchableOpacity onPress={handleForgotPassword} style={styles.forgotPassword}>
             <Text style={styles.forgotText}>Forgot Password?</Text>
           </TouchableOpacity>
 
@@ -374,7 +314,7 @@ export const LoginScreen = () => {
             </TouchableOpacity>
           </View>
         </View>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };

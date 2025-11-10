@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StatusBar, StyleSheet, ScrollView, Modal, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StatusBar,
+  StyleSheet,
+  ScrollView,
+  Alert,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
@@ -125,142 +133,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 40,
   },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    justifyContent: 'flex-end',
-  },
-  sheetContainer: {
-    backgroundColor: '#111827',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    paddingHorizontal: 24,
-    paddingTop: 24,
-    paddingBottom: 32,
-  },
-  sheetHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  sheetTitle: {
-    color: '#F9FAFB',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  sheetClose: {
-    padding: 6,
-  },
-  sheetCloseText: {
-    color: '#9CA3AF',
-    fontSize: 20,
-  },
-  methodRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 16,
-  },
-  methodDivider: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: '#1F2937',
-  },
-  methodIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 16,
-  },
-  methodIconText: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  methodLabel: {
-    flex: 1,
-    color: '#E5E7EB',
-    fontSize: 15,
-    fontWeight: '500',
-  },
-  radioOuter: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
-    borderColor: '#374151',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioOuterActive: {
-    borderColor: '#3B82F6',
-  },
-  radioInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#3B82F6',
-  },
-  bankArrow: {
-    color: '#3B82F6',
-    fontSize: 18,
-    marginLeft: 12,
-  },
-  bankDetails: {
-    marginTop: 4,
-    backgroundColor: '#0B1220',
-    borderRadius: 12,
-    padding: 16,
-  },
-  bankDetailLine: {
-    color: '#CBD5F5',
-    fontSize: 13,
-    marginBottom: 8,
-  },
-  payButton: {
-    marginTop: 24,
-    backgroundColor: '#2563EB',
-    borderRadius: 16,
-    paddingVertical: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  payButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  esewaIcon: {
-    backgroundColor: '#16A34A',
-  },
-  khaltiIcon: {
-    backgroundColor: '#DC2626',
-  },
-  bankIcon: {
-    backgroundColor: '#1F2937',
-  },
 });
 
 export const KRTCScreen = () => {
   const navigation = useNavigation();
   const [showFullText, setShowFullText] = useState(false);
-  const [showPaymentSheet, setShowPaymentSheet] = useState(false);
-  const [selectedMethod, setSelectedMethod] = useState('esewa');
-  const [showBankDetails, setShowBankDetails] = useState(false);
 
   const handleBack = () => {
     navigation.goBack();
   };
 
   const handleJoinKRTC = () => {
-    setSelectedMethod('esewa');
-    setShowBankDetails(false);
-    setShowPaymentSheet(true);
+    Alert.alert('Join KRTC', 'Membership fee: ₹251\n\nNote: Membership only – No free treatment, no book, no 3 lakh insurance');
   };
 
-const handleBuyBook = () => {
-    navigation.navigate('BookDetailsScreen');
+  const handleBuyBook = () => {
+    Alert.alert('Buy Book', 'Book price: Rs. 1000\n\nNote: Active only when we have 30 lakh members');
   };
 
   const toggleShowMore = () => {
@@ -327,86 +215,6 @@ const handleBuyBook = () => {
           Encourage your neighbors to be member Install a blue flag/clothes on your house, car, or motorcycle or wrist.
         </Text>
       </ScrollView>
-
-      <Modal
-        visible={showPaymentSheet}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowPaymentSheet(false)}>
-        <View style={styles.modalOverlay}>
-          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => setShowPaymentSheet(false)} />
-          <View style={styles.sheetContainer}>
-            <View style={styles.sheetHeader}>
-              <Text style={styles.sheetTitle}>Select Payment Method</Text>
-              <TouchableOpacity style={styles.sheetClose} onPress={() => setShowPaymentSheet(false)}>
-                <Text style={styles.sheetCloseText}>✕</Text>
-              </TouchableOpacity>
-            </View>
-
-            <TouchableOpacity
-              style={styles.methodRow}
-              onPress={() => {
-                setSelectedMethod('esewa');
-                setShowBankDetails(false);
-              }}>
-              <View style={[styles.methodIconCircle, styles.esewaIcon]}>
-                <Text style={styles.methodIconText}>e</Text>
-              </View>
-              <Text style={styles.methodLabel}>eSewa Mobile Wallet</Text>
-              <View style={[styles.radioOuter, selectedMethod === 'esewa' && styles.radioOuterActive]}>
-                {selectedMethod === 'esewa' && <View style={styles.radioInner} />}
-              </View>
-            </TouchableOpacity>
-            <View style={styles.methodDivider} />
-
-            <TouchableOpacity
-              style={styles.methodRow}
-              onPress={() => {
-                setSelectedMethod('khalti');
-                setShowBankDetails(false);
-              }}>
-              <View style={[styles.methodIconCircle, styles.khaltiIcon]}>
-                <Text style={styles.methodIconText}>✈</Text>
-              </View>
-              <Text style={styles.methodLabel}>Khalti Mobile Wallet</Text>
-              <View style={[styles.radioOuter, selectedMethod === 'khalti' && styles.radioOuterActive]}>
-                {selectedMethod === 'khalti' && <View style={styles.radioInner} />}
-              </View>
-            </TouchableOpacity>
-            <View style={styles.methodDivider} />
-
-            <TouchableOpacity
-              style={styles.methodRow}
-              onPress={() => {
-                setSelectedMethod('bank');
-                setShowBankDetails(prev => !prev);
-              }}>
-              <View style={[styles.methodIconCircle, styles.bankIcon]}>
-                <Text style={styles.methodIconText}>🏦</Text>
-              </View>
-              <Text style={styles.methodLabel}>Bank Detail For Foreign Donation</Text>
-              <Text style={styles.bankArrow}>{showBankDetails && selectedMethod === 'bank' ? '▲' : '▼'}</Text>
-            </TouchableOpacity>
-            {showBankDetails && selectedMethod === 'bank' && (
-              <View style={styles.bankDetails}>
-                <Text style={styles.bankDetailLine}>Bank: Nepal Investment Mega Bank</Text>
-                <Text style={styles.bankDetailLine}>Account Name: Kalki Sena Drive</Text>
-                <Text style={styles.bankDetailLine}>Account No: 12345678901234</Text>
-                <Text style={styles.bankDetailLine}>SWIFT: NIMENPKA</Text>
-              </View>
-            )}
-
-            <TouchableOpacity
-              style={styles.payButton}
-              onPress={() => {
-                Alert.alert('Payment', `Pay with ${selectedMethod === 'esewa' ? 'eSewa' : selectedMethod === 'khalti' ? 'Khalti' : 'Bank Transfer'} coming soon.`);
-                setShowPaymentSheet(false);
-              }}>
-              <Text style={styles.payButtonText}>Pay Now</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
     </SafeAreaView>
   );
 };

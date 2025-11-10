@@ -45,6 +45,20 @@ export const AppNavigator = () => {
       border: '#374151',
       notification: '#2563EB',
     },
+    fonts: {
+      regular: {
+        fontFamily: 'Poppins-Regular',
+      },
+      medium: {
+        fontFamily: 'Poppins-Medium',
+      },
+      bold: {
+        fontFamily: 'Poppins-Bold',
+      },
+      heavy: {
+        fontFamily: 'Poppins-Bold',
+      },
+    },
   };
 
   return (

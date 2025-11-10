@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StatusBar,
-  StyleSheet,
-  Alert,
-  ActivityIndicator,
-  Platform,
-} from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StatusBar, StyleSheet, Alert, ActivityIndicator, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
@@ -19,175 +9,151 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#000000',
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-  },
-  backButton: {
-    padding: 8,
-  },
-  backText: {
-    color: '#FFFFFF',
-    fontSize: 20,
-  },
-  headerTitle: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  logoSection: {
-    alignItems: 'center',
-    paddingVertical: 32,
-  },
-  logoContainer: {
-    width: 80,
-    height: 80,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-  },
-  logoText: {
-    fontSize: 30,
-  },
-  appTitle: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  appSubtitle: {
-    color: '#93C5FD',
-    fontSize: 14,
-  },
-  formContainer: {
+  scrollContainer: {
     flex: 1,
-    paddingHorizontal: 24,
-    justifyContent: 'center',
+  },
+  scrollContent: {
+    paddingHorizontal: 20,
+    paddingVertical: 32,
+    paddingBottom: 48,
+  },
+  heroSection: {
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  heroTitle: {
+    color: '#F8FAFC',
+    fontSize: 26,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  heroSubtitle: {
+    color: '#94A3B8',
+    fontSize: 14,
+    lineHeight: 22,
+    textAlign: 'center',
+    marginTop: 8,
   },
   formCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 32,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    backgroundColor: 'rgba(10, 20, 40, 0.92)',
+    borderRadius: 12,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: 'rgba(30, 64, 175, 0.35)',
+    width: '95%',
+    alignSelf: 'center',
     alignItems: 'center',
   },
   successIcon: {
-    width: 80,
-    height: 80,
-    backgroundColor: '#D1FAE5',
-    borderRadius: 40,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: 'rgba(16, 185, 129, 0.18)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
   },
   successIconText: {
-    fontSize: 36,
-    color: '#10B981',
+    fontSize: 28,
+    color: '#34D399',
   },
   formTitle: {
-    color: '#1F2937',
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 16,
+    color: '#F8FAFC',
+    fontSize: 20,
+    fontWeight: '600',
     textAlign: 'center',
+    marginBottom: 12,
   },
-  formSubtitle: {
-    color: '#6B7280',
-    fontSize: 16,
+  formDescription: {
+    color: '#94A3B8',
+    fontSize: 14,
+    lineHeight: 22,
     textAlign: 'center',
     marginBottom: 24,
-    lineHeight: 24,
   },
   emailText: {
-    color: '#2563EB',
+    color: '#60A5FA',
+    fontSize: 16,
     fontWeight: '600',
-    fontSize: 18,
-    marginBottom: 32,
-  },
-  helpText: {
-    color: '#6B7280',
-    fontSize: 14,
     textAlign: 'center',
-    marginBottom: 32,
-    lineHeight: 20,
+    marginBottom: 24,
   },
   inputContainer: {
-    marginBottom: 24,
+    marginBottom: 18,
     width: '100%',
   },
   inputLabel: {
-    color: '#374151',
-    fontSize: 14,
-    fontWeight: '500',
+    color: '#94A3B8',
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
     marginBottom: 8,
   },
   textInput: {
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#0B1220',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    borderRadius: 8,
+    borderColor: '#1E293B',
+    borderRadius: 12,
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    fontSize: 16,
-    color: '#1F2937',
+    paddingVertical: 14,
+    fontSize: 15,
+    color: '#F8FAFC',
   },
-  resetButton: {
+  primaryButton: {
     backgroundColor: '#2563EB',
-    borderRadius: 8,
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    marginBottom: 16,
+    borderRadius: 12,
+    height: 54,
+    alignItems: 'center',
+    justifyContent: 'center',
     width: '100%',
+    shadowColor: '#2563EB',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    elevation: 10,
   },
-  resetButtonDisabled: {
-    backgroundColor: '#9CA3AF',
+  primaryButtonDisabled: {
+    backgroundColor: '#1E293B',
   },
-  resetButtonText: {
+  primaryButtonText: {
     color: '#FFFFFF',
-    textAlign: 'center',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
   },
-  backToLoginButton: {
+  secondaryButton: {
     marginTop: 16,
+    alignItems: 'center',
   },
-  backToLoginText: {
-    color: '#2563EB',
-    fontWeight: '500',
-    fontSize: 16,
+  secondaryButtonText: {
+    color: '#60A5FA',
+    fontSize: 15,
+    fontWeight: '600',
   },
-  loginContainer: {
+  linkRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 16,
+    alignItems: 'center',
+    marginTop: 20,
   },
-  loginText: {
-    color: '#6B7280',
+  linkText: {
+    color: '#94A3B8',
+    fontSize: 14,
   },
-  loginLink: {
-    color: '#2563EB',
+  linkAction: {
+    color: '#60A5FA',
+    fontSize: 14,
     fontWeight: '600',
   },
-  helpContainer: {
+  helpCard: {
     marginTop: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
   },
   helpText: {
-    color: '#93C5FD',
-    fontSize: 14,
-    textAlign: 'center',
+    color: '#64748B',
+    fontSize: 13,
     lineHeight: 20,
+    textAlign: 'center',
   },
 });
 
@@ -232,49 +198,34 @@ export const ForgotPasswordScreen = () => {
     return (
       <SafeAreaView style={styles.container}>
         <StatusBar barStyle="light-content" backgroundColor="#000000" />
-        
-        {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={styles.backText}>←</Text>
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Reset Password</Text>
-          <View style={{ width: 24 }} />
-        </View>
+        <ScrollView
+          style={styles.scrollContainer}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
+          <View style={styles.heroSection}>
+            <Text style={styles.heroTitle}>Check your email</Text>
+            <Text style={styles.heroSubtitle}>
+              We’ve sent reset instructions to {email || 'your inbox'}.
+            </Text>
+          </View>
 
-          {/* Success Content */}
-          <View style={styles.formContainer}>
           <View style={styles.formCard}>
-            {/* Success Icon */}
             <View style={styles.successIcon}>
               <Text style={styles.successIconText}>✓</Text>
             </View>
-
-            <Text style={styles.formTitle}>Check Your Email</Text>
-            
-            <Text style={styles.formSubtitle}>
-              We've sent password reset instructions to:
+            <Text style={styles.formDescription}>
+              Follow the link in the message to choose a new password. If it doesn’t show up within a few
+              minutes, you can resend it.
             </Text>
-            
-            <Text style={styles.emailText}>
-              {email}
-            </Text>
-
-            <Text style={styles.helpText}>
-              Didn't receive the email? Check your spam folder or try again.
-            </Text>
-
-            {/* Resend Button */}
-            <TouchableOpacity onPress={handleResendEmail} style={styles.resetButton}>
-              <Text style={styles.resetButtonText}>Resend Email</Text>
+            <TouchableOpacity onPress={handleResendEmail} style={styles.primaryButton}>
+              <Text style={styles.primaryButtonText}>Resend Email</Text>
             </TouchableOpacity>
-
-            {/* Back to Login */}
-            <TouchableOpacity onPress={handleBackToLogin} style={styles.backToLoginButton}>
-              <Text style={styles.backToLoginText}>Back to Login</Text>
+            <TouchableOpacity onPress={handleBackToLogin} style={styles.secondaryButton}>
+              <Text style={styles.secondaryButtonText}>Back to Login</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ScrollView>
       </SafeAreaView>
     );
   }
@@ -282,41 +233,30 @@ export const ForgotPasswordScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#000000" />
-      
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backText}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Forgot Password</Text>
-        <View style={{ width: 24 }} />
-      </View>
-
-      {/* Logo Section */}
-      <View style={styles.logoSection}>
-        <View style={styles.logoContainer}>
-          <Text style={styles.logoText}>🔒</Text>
-        </View>
-        <Text style={styles.appTitle}>Reset Password</Text>
-        <Text style={styles.appSubtitle}>KALKI SENA DRIVE</Text>
-      </View>
-
-        {/* Reset Form */}
-        <View style={styles.formContainer}>
-        <View style={styles.formCard}>
-          <Text style={styles.formTitle}>Forgot Password?</Text>
-          
-          <Text style={styles.formSubtitle}>
-            Don't worry! Enter your email address and we'll send you instructions to reset your password.
+      <ScrollView
+        style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
+        <View style={styles.heroSection}>
+          <Text style={styles.heroTitle}>Forgot password?</Text>
+          <Text style={styles.heroSubtitle}>
+            Enter the email linked to your Kalki Sena Drive account and we’ll send reset instructions.
           </Text>
-          
-          {/* Email Input */}
+        </View>
+
+        <View style={styles.formCard}>
+          <Text style={styles.formTitle}>Reset access</Text>
+          <Text style={styles.formDescription}>
+            We’ll email you a secure link to create a new password.
+          </Text>
+
           <View style={styles.inputContainer}>
             <Text style={styles.inputLabel}>Email Address</Text>
             <TextInput
               style={styles.textInput}
-              placeholder="Enter your email address"
-              placeholderTextColor="#9CA3AF"
+              placeholder="you@example.com"
+              placeholderTextColor="#64748B"
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -324,34 +264,31 @@ export const ForgotPasswordScreen = () => {
             />
           </View>
 
-            {/* Reset Button */}
-            <TouchableOpacity 
-              onPress={handleResetPassword} 
-              style={[styles.resetButton, isLoading && styles.resetButtonDisabled]}
-              disabled={isLoading}>
-              {isLoading ? (
-                <ActivityIndicator color="#FFFFFF" size="small" />
-              ) : (
-                <Text style={styles.resetButtonText}>Send Reset Instructions</Text>
-              )}
-            </TouchableOpacity>
+          <TouchableOpacity
+            onPress={handleResetPassword}
+            style={[styles.primaryButton, isLoading && styles.primaryButtonDisabled]}
+            disabled={isLoading}>
+            {isLoading ? (
+              <ActivityIndicator color="#FFFFFF" size="small" />
+            ) : (
+              <Text style={styles.primaryButtonText}>Send Reset Instructions</Text>
+            )}
+          </TouchableOpacity>
 
-          {/* Back to Login */}
-          <View style={styles.loginContainer}>
-            <Text style={styles.loginText}>Remember your password? </Text>
+          <View style={styles.linkRow}>
+            <Text style={styles.linkText}>Remember your password?</Text>
             <TouchableOpacity onPress={handleBackToLogin}>
-              <Text style={styles.loginLink}>Login</Text>
+              <Text style={styles.linkAction}> Log in</Text>
             </TouchableOpacity>
           </View>
         </View>
 
-        {/* Help Text */}
-        <View style={styles.helpContainer}>
+        <View style={styles.helpCard}>
           <Text style={styles.helpText}>
-            If you're having trouble resetting your password, contact our support team.
+            Still need help? Reach out to our support team and we’ll get you back on the road quickly.
           </Text>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };

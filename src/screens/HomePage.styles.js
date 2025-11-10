@@ -1,38 +1,39 @@
 import { StyleSheet, Platform } from 'react-native';
 
+// Safe font family helper
+const getFont = (fontName) => {
+  try {
+    // Only return font name if on iOS or Android
+    // Returning undefined will cause React Native to skip the property
+    if (Platform.OS === 'ios' || Platform.OS === 'android') {
+      return fontName;
+    }
+  } catch (error) {
+    console.warn('Font loading error:', error);
+  }
+  // Return undefined instead of null - React Native handles undefined better
+  return undefined;
+};
+
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#050505',
   },
   scrollView: {
     flex: 1,
   },
+  scrollContent: {
+    paddingBottom: 32,
+  },
   header: {
-    backgroundColor: '#000000',
-    paddingTop: 8,
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-  },
-  statusBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  time: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    fontFamily: 'Poppins-Bold',
-  },
-  statusIcons: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  statusIcon: {
-    fontSize: 16,
-    marginLeft: 4,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 12,
+    backgroundColor: '#050505',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(37, 99, 235, 0.25)',
+    zIndex: 10,
   },
   profileSection: {
     flexDirection: 'row',
@@ -44,68 +45,101 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   profileImage: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     marginRight: 12,
   },
+  profileGreeting: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    marginBottom: 2,
+    fontFamily: getFont('Poppins-Regular'),
+  },
   profileText: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 18,
     color: '#FFFFFF',
-    fontFamily: 'Poppins-Bold',
+    fontFamily: getFont('Poppins-SemiBold'),
   },
   profileRight: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  notificationButton: {
-    padding: 8,
-    marginRight: 8,
-  },
-  notificationIcon: {
-    fontSize: 24,
-  },
-  logoutButton: {
-    padding: 8,
-  },
-  logoutIcon: {
-    fontSize: 20,
-  },
-  logoSection: {
-    alignItems: 'center',
-    paddingVertical: 32,
-  },
-  logoContainer: {
-    alignItems: 'center',
-  },
-  carIcon: {
-    width: 80,
-    height: 80,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 40,
+  iconButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: '#1E293B',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 16,
+    marginLeft: 10,
+    borderWidth: 1,
+    borderColor: '#2563EB',
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 6,
   },
-  carText: {
-    fontSize: 40,
+  iconImage: {
+    width: 20,
+    height: 20,
+    tintColor: '#FFFFFF',
   },
-  appTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
+  topIcon: {
+    fontSize: 20,
     color: '#FFFFFF',
-    marginBottom: 4,
-    fontFamily: 'Poppins-Bold',
+    tintColor: '#FFFFFF',
+    includeFontPadding: false,
   },
-  appSubtitle: {
-    fontSize: 18,
-    color: '#FFD700',
-    fontWeight: 'bold',
-    fontFamily: 'Poppins-Bold',
+  heroBanner: {
+    marginTop:10,
+    marginHorizontal: 20,
+    marginBottom: 24,
+    backgroundColor: '#0B1120',
+    borderRadius: 20,
+    padding: 22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.05)',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 10,
+  },
+  heroTextBlock: {
+    flex: 1,
+    marginRight: 18,
+  },
+  heroLabel: {
+    fontSize: 12,
+    color: '#60A5FA',
+    textTransform: 'uppercase',
+    letterSpacing: 1.4,
+    fontFamily: getFont('Poppins-Medium'),
+  },
+  heroTitle: {
+    fontSize: 22,
+    color: '#F9FAFB',
+    marginTop: 6,
+    marginBottom: 10,
+    lineHeight: 28,
+    fontFamily: getFont('Poppins-Bold'),
+  },
+  heroSubtitle: {
+    fontSize: 14,
+    color: '#CBD5F5',
+    lineHeight: 20,
+    fontFamily: getFont('Poppins-Regular'),
+  },
+  heroEmblem: {
+    width: 96,
+    height: 96,
   },
   facebookSection: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     marginBottom: 24,
   },
   facebookButton: {
@@ -113,82 +147,145 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 8,
+    paddingVertical: 14,
+    borderRadius: 14,
   },
-  facebookIcon: {
-    fontSize: 20,
+  facebookIconSymbol: {
+    fontSize: 22,
     color: '#FFFFFF',
-    marginRight: 8,
-    fontWeight: 'bold',
+    marginRight: 10,
   },
   facebookText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '500',
-    fontFamily: 'Poppins-Medium',
+    fontFamily: getFont('Poppins-Medium'),
   },
   section: {
-    paddingHorizontal: 16,
-    marginBottom: 24,
+    paddingHorizontal: 20,
+    marginBottom: 28,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#F3F4F6',
     marginBottom: 16,
-    fontFamily: 'Poppins-Bold',
+    fontFamily: getFont('Poppins-SemiBold'),
   },
   adCard: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#E3A008',
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    borderRadius: 18,
+    marginBottom: 14,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  cardLeft: {
+    marginRight: 14,
+  },
+  cardIconWrapperGold: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: 'rgba(0,0,0,0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   adIcon: {
-    fontSize: 24,
-    marginRight: 12,
+    fontSize: 22,
+    color: '#FFFFFF',
   },
-  adText: {
+  cardContent: {
     flex: 1,
-    fontSize: 14,
-    color: '#000000',
-    fontWeight: '500',
-    fontFamily: 'Poppins-Medium',
+  },
+  cardTitle: {
+    fontSize: 15,
+    color: '#1F1F21',
+    lineHeight: 20,
+    fontFamily: getFont('Poppins-Medium'),
+  },
+  cardArrow: {
+    width: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   adArrow: {
-    fontSize: 18,
-    color: '#000000',
-    fontWeight: 'bold',
+    fontSize: 22,
+    color: '#1F1F21',
   },
   serviceCard: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#0D47A1',
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    borderRadius: 18,
+    marginBottom: 14,
+    shadowColor: '#0A4FA3',
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  cardIconWrapperBlue: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 2,
   },
   serviceIcon: {
-    fontSize: 24,
-    marginRight: 12,
+    fontSize: 22,
+    color: '#FFFFFF',
   },
-  serviceText: {
-    flex: 1,
+  cardTitleAlt: {
     fontSize: 16,
     color: '#FFFFFF',
-    fontWeight: '500',
-    fontFamily: 'Poppins-Medium',
+    fontFamily: getFont('Poppins-Medium'),
   },
   serviceArrow: {
-    fontSize: 18,
+    fontSize: 22,
     color: '#FFFFFF',
-    fontWeight: 'bold',
   },
-  bottomSpacing: {
-    height: 40,
+  socialSection: {
+    paddingHorizontal: 20,
+    marginBottom: 12,
+    marginTop: 8,
+  },
+  socialHeading: {
+    fontSize: 14,
+    color: '#9CA3AF',
+    marginBottom: 12,
+    fontFamily: getFont('Poppins-Medium'),
+    textTransform: 'uppercase',
+    letterSpacing: 1.2,
+  },
+  socialRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  socialButton: {
+    width: 60,
+    height: 60,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
+  socialIcon: {
+    fontSize: 26,
+  },
+  bottomSpacingLarge: {
+    height: 60,
   },
 });

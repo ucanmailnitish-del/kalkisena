@@ -6,6 +6,8 @@ import { KRTCScreen } from '../screens/KRTCScreen';
 import { DonateEconomistsScreen } from '../screens/DonateEconomistsScreen';
 import { SatyayugPartyScreen } from '../screens/SatyayugPartyScreen';
 import { DriverBenefitsScreen } from '../screens/DriverBenefitsScreen';
+import { BookDetailsScreen } from '../screens/BookDetailsScreen';
+import { PickupLocationScreen } from '../screens/PickupLocationScreen';
 
 const Stack = createStackNavigator();
 
@@ -25,6 +27,8 @@ export const MainStack = () => {
       <Stack.Screen name="DonateEconomistsScreen" component={DonateEconomistsScreen} />
       <Stack.Screen name="SatyayugPartyScreen" component={SatyayugPartyScreen} />
       <Stack.Screen name="DriverBenefitsScreen" component={DriverBenefitsScreen} />
+      <Stack.Screen name="BookDetailsScreen" component={BookDetailsScreen} />
+      <Stack.Screen name="PickupLocationScreen" component={PickupLocationScreen} />
     </Stack.Navigator>
   );
 };
